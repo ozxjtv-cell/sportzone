@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variedades | SportZone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">SportZone</div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="variedades.html" class="active">Variedades</a>
+            <a href="ofertas.html">Ofertas</a>
+            <a href="nosotros.html">Sobre Nosotros</a>
+            <a href="carrito.html">🛒 Carrito</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Variedades y Accesorios Fitness</h2>
+        <div class="grid-productos">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" alt="Mancuernas">
+                <h3>Set de Mancuernas Hexagonales</h3>
+                <p class="precio">$45.00</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Set de Mancuernas', 45.00, 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500')">Agregar al Carrito</button>
+            </div>
+            <div class="card">
+                <img src="gorra.jpg"
+                <h3>Gorra Deportiva Ajustable</h3>
+                <p class="precio">$15.00</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Gorra Deportiva', 15.00, 'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=500')">Agregar al Carrito</button>
+            </div>
+            <div class="card">
+                <img src="botella.webp"
+                <h3>Termo Térmico 1 Litro</h3>
+                <p class="precio">$18.50</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Termo Térmico', 18.50, 'https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?w=500')">Agregar al Carrito</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500" alt="Mat Yoga">
+                <h3>Mat de Yoga Confort</h3>
+                <p class="precio">$22.00</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Mat de Yoga', 22.00, 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500')">Agregar al Carrito</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function agregarAlCarrito(nombre, precio, imagen) {
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            carrito.push({ nombre, precio, imagen });
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            alert(`${nombre} añadido.`);
+        }
+    </script>
+</body>
+</html>

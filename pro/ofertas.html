@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas | SportZone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">SportZone</div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="variedades.html">Variedades</a>
+            <a href="ofertas.html" class="active">Ofertas</a>
+            <a href="nosotros.html">Sobre Nosotros</a>
+            <a href="carrito.html">🛒 Carrito</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Descuentos Especiales de la Semana 🔥</h2>
+        <div class="grid-productos">
+            <div class="card">
+                <span class="badge-oferta">¡25% OFF!</span>
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500" alt="Sudadera">
+                <h3>Sudadera Deportiva</h3>
+                <p class="precio"><span class="antes">$50.00</span> $37.50</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Sudadera Deportiva (Oferta)', 37.50, 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500')">Agregar al Carrito</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function agregarAlCarrito(nombre, precio, imagen) {
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            carrito.push({ nombre, precio, imagen });
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            alert(`${nombre} añadido.`);
+        }
+    </script>
+</body>
+</html>

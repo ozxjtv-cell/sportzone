@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Carrito | SportZone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">SportZone</div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="variedades.html">Variedades</a>
+            <a href="ofertas.html">Ofertas</a>
+            <a href="nosotros.html">Sobre Nosotros</a>
+            <a href="carrito.html" class="active">🛒 Carrito</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Tu Carrito de Compras</h2>
+        <div id="lista-carrito">
+            </div>
+
+        <div class="total-container">
+            <h3>Total Acumulado: $<span id="total-precio">0.00</span></h3>
+            <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar Lista</button>
+            <button class="btn-pagar" onclick="alert('¡Compra procesada exitosamente!')">Finalizar Pedido</button>
+        </div>
+    </main>
+
+    <script>
+        function cargarCarrito() {
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            let contenedor = document.getElementById('lista-carrito');
+            let totalContenedor = document.getElementById('total-precio');
+            contenedor.innerHTML = '';
+            let total = 0;
+
+            if (carrito.length === 0) {
+                contenedor.innerHTML = '<p style="text-align:center; color:#888;">No has añadido productos aún.</p>';
+                totalContenedor.innerText = '0.00';
+                return;
+            }
+
+            carrito.forEach((producto, index) => {
+                total += producto.precio;
+                contenedor.innerHTML += `
+                    <div class="item-carrito">
+                        <img src="${producto.imagen}" alt="${producto.nombre}">
+                        <div class="info-item">
+                            <h4>${producto.nombre}</h4>
+                            <p>$${producto.precio.toFixed(2)}</p>
+                        </div>
+                        <button class="btn-eliminar" onclick="eliminarProducto(${index})">❌</button>
+                    </div>
+                `;
+            });
+
+            totalContenedor.innerText = total.toFixed(2);
+        }
+
+        function eliminarProducto(index) {
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            carrito.splice(index, 1);
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            cargarCarrito();
+        }
+
+        function vaciarCarrito() {
+            localStorage.removeItem('carrito');
+            cargarCarrito();
+        }
+
+        window.onload = cargarCarrito;
+    </script>
+</body>
+</html>

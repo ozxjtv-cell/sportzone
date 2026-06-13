@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportZone | Inicio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">SportZone</div>
+        <nav>
+            <a href="index.html" class="active">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="variedades.html">Variedades</a>
+            <a href="ofertas.html">Ofertas</a>
+            <a href="nosotros.html">Sobre Nosotros</a>
+            <a href="carrito.html">🛒 Carrito</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>EQUÍPATE CON LOS MEJORES</h1>
+        <p>Explora nuestras nuevas colecciones de ropa y balones profesionales.</p>
+        <a href="productos.html" class="btn">Ver Catálogo Completo</a>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Explora por Categorías</h2>
+        <div class="grid-categorias">
+            <div class="categoria-card" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1483721310020-03333e577078?w=500');">
+                <h3>Ropa Deportiva</h3>
+            </div>
+            <div class="categoria-card" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500');">
+                <h3>Accesorios y Calzado</h3>
+            </div>
+            <div class="categoria-card" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1519766304817-4f37bda74a27?w=500');">
+                <h3>Balones y Equipos</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Productos Estrella 🔥</h2>
+        <div class="grid-productos">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Tenis Running">
+                <h3>Tenis Running Pro Black</h3>
+                <p class="precio">$89.99</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Tenis Running Pro Black', 89.99, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500')">Agregar al Carrito</button>
+            </div>
+            <div class="card">
+                <img src="pelota de baske.jpg"
+                <h3>Balón de Baloncesto Wilson</h3>
+                <p class="precio">$34.99</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Balón de Baloncesto Wilson', 34.99, 'https://images.unsplash.com/photo-1519766304817-4f37bda74a27?w=500')">Agregar al Carrito</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SportZone. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function agregarAlCarrito(nombre, precio, imagen) {
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            carrito.push({ nombre, precio, imagen });
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            alert(`${nombre} añadido al carrito.`);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | SportZone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">SportZone</div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="productos.html" class="active">Productos</a>
+            <a href="variedades.html">Variedades</a>
+            <a href="ofertas.html">Ofertas</a>
+            <a href="nosotros.html">Sobre Nosotros</a>
+            <a href="carrito.html">🛒 Carrito</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Ropa Deportiva</h2>
+        <div class="grid-productos" style="margin-bottom: 60px;">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500" alt="Camiseta">
+                <h3>Camiseta Dry-Fit de Entrenamiento</h3>
+                <p class="precio">$24.99</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Camiseta Dry-Fit', 24.99, 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500')">Agregar al Carrito</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=500" alt="Pantaloneta">
+                <h3>tenis New</h3>
+                <p class="precio">$19.99</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Pantaloneta de Compresión', 19.99, 'https://images.unsplash.com/photo-1539185441755-769473a23570?w=500')">Agregar al Carrito</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500" alt="Sudadera">
+                <h3>Sudadera Deportiva con Capucha</h3>
+                <p class="precio">$39.99</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Sudadera Deportiva', 39.99, 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500')">Agregar al Carrito</button>
+            </div>
+        </div>
+
+        <h2 class="section-title">Balones y Artículos Deportivos</h2>
+        <div class="grid-productos">
+            <div class="card">
+                <img src="fultbol.jpg"
+                <h3>Balón de Fútbol Premium</h3>
+                <p class="precio">$29.99</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Balón de Fútbol Premium', 29.99, 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=500')">Agregar al Carrito</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500" alt="Balón Baloncesto">
+                <h3>Pelota de Baloncesto Grip Oficial</h3>
+                <p class="precio">$35.00</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Pelota de Baloncesto', 35.00, 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500')">Agregar al Carrito</button>
+            </div>
+            <div class="card">
+                <img src="beisbol.jpg"
+                <h3>Pelota de Béisbol (Cuero Genuino)</h3>
+                <p class="precio">$9.99</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Pelota de Béisbol', 9.99, 'https://images.unsplash.com/photo-1530541930197-ff16ac917b0e?w=500')">Agregar al Carrito</button>
+            </div>
+            <div class="card">
+                <img src="guantes.jpg"
+                <h3>Guante Profesional de Béisbol</h3>
+                <p class="precio">$49.99</p>
+                <button class="btn-agregar" onclick="agregarAlCarrito('Guante de Béisbol', 49.99, 'https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=500')">Agregar al Carrito</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function agregarAlCarrito(nombre, precio, imagen) {
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            carrito.push({ nombre, precio, imagen });
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            alert(`${nombre} añadido.`);
+        }
+    </script>
+</body>
+</html>
